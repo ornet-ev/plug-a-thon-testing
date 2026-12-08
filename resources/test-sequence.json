@@ -200,7 +200,7 @@
         {
           "id": "8b",
           "preconditions": "The `{urn:oid:1.3.6.1.4.1.19376.1.6.2.10.1.3.1}:HistoryService` is present in the [Reference Provider's](../definitions/#reference-provider) hosted services and the [Reference Consumer](../definitions/#reference-consumer) has obtained a `MdibVersionGroup/@SequenceId` and `MdibVersionGroup/@InstanceId` (if present) from the [Reference Provider](../definitions/#reference-provider).",
-          "description": "The [Reference Consumer](../definitions/#reference-consumer) requests an initial `Mdib` and change reports excluding waveform streams in the `MdibVersionGroup/@MdibVersion` interval [V<sub>recent</sub> - 20, V<sub>recent</sub>], where V<sub>recent</sub> is a recently received `MdibVersionGroup/@MdibVersion`. The reference provider responds with the initial Mdib (or `InitialMdibNotSupported`) and available change reports."
+          "description": "The [Reference Consumer](../definitions/#reference-consumer) requests an initial Mdib and change reports excluding waveform streams in the `MdibVersionGroup/@MdibVersion` interval [V<sub>recent</sub> - 20, V<sub>recent</sub>], where V<sub>recent</sub> is a recently received `MdibVersionGroup/@MdibVersion`. The reference provider responds with the initial Mdib (or `InitialMdibNotSupported`) and available change reports."
         }
       ]
     }
