@@ -182,6 +182,27 @@
           "description": "For each language, the [Reference Consumer](../definitions/#reference-consumer) requests GetLocalizedText containing the language and a version of 1. The [Reference Provider](../definitions/#reference-provider) answers with GetLocalizedTextResponse containing at least all texts from the Localized Text Database corresponding to the requested language and version. Note: Requesting the latest version can result in a different answer as the [Reference Provider](../definitions/#reference-provider) may change texts at any time."
         }
       ]
+    },
+    {
+      "id": "08-history-service",
+      "name": "08 History Service",
+      "testCases": [
+        {
+          "id": "8a",
+          "preconditions": "The {urn:oid:1.3.6.1.4.1.19376.1.6.2.10.1.3.1}:HistoryService is present in the [Reference Provider's](../definitions/#reference-provider) hosted services and the [Reference Consumer](../definitions/#reference-consumer) has obtained a `MdibVersionGroup/@SequenceId` and `MdibVersionGroup/@InstanceId` (if present) from the [Reference Provider](../definitions/#reference-provider).",
+          "description": "The [Reference Consumer](../definitions/#reference-consumer) requests an initial `Mdib` and all change reports in the `MdibVersionGroup/@MdibVersion` interval `[V<sub>recent</sub> - 20, V<sub>recent</sub>]`, where `V<sub>recent</sub>` is a recently received `MdibVersionGroup/@MdibVersion`. The reference provider responds with the initial `Mdib` (or `InitialMdibNotSupported`) and available change reports."
+        },        
+        {
+          "id": "8b",
+          "preconditions": "The {urn:oid:1.3.6.1.4.1.19376.1.6.2.10.1.3.1}:HistoryService is present in the [Reference Provider's](../definitions/#reference-provider) hosted services.",
+          "description": "The [Reference Consumer](../definitions/#reference-consumer) requests an initial `Mdib` and all change reports in the interval `[T<sub>now</sub> - 30 seconds, T<sub>∞</sub>)`, where T<sub>now</sub> is the current time and T<sub>∞</sub> is a time in the future, such as the largest value representable by `pm:Timestamp`. The reference provider responds with the initial `Mdib` (or `InitialMdibNotSupported`) and available change reports."
+        },
+        {
+          "id": "8b",
+          "preconditions": "The {urn:oid:1.3.6.1.4.1.19376.1.6.2.10.1.3.1}:HistoryService is present in the [Reference Provider's](../definitions/#reference-provider) hosted services.",
+          "description": "The [Reference Consumer](../definitions/#reference-consumer) requests an initial `Mdib` and change reports excluding waveform streams in the `MdibVersionGroup/@MdibVersion` interval `[V<sub>recent</sub> - 20, V<sub>recent</sub>]`, where `V<sub>recent</sub>` is a recently received `MdibVersionGroup/@MdibVersion`. The reference provider responds with the initial `Mdib` (or `InitialMdibNotSupported`) and available change reports."
+        }
+      ]
     }
   ]
 }
